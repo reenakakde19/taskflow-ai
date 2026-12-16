@@ -22,6 +22,15 @@ TaskFlow AI is a responsive task management app for planning work, tracking prog
 - A MongoDB instance (local MongoDB or MongoDB Atlas).
 
 ## Setup
+Inside server folder add
+.env
+
+PORT=5000
+MONGODB_URI=
+JWT_SECRET=replace
+CLIENT_URL=http://localhost:5173
+GEMINI_API_KEY=
+GEMINI_MODEL=gemini-2.0-flash
 
 From this directory:
 
@@ -86,14 +95,3 @@ AI requests stay on the backend. If `GEMINI_API_KEY` is set, the AI service call
 
 Run `npm run build` from this directory to create the production client bundle. `GET /api/health` verifies that the API process is reachable; the server also needs a reachable MongoDB instance to start. Manual checks: register, sign in, create/update/complete/delete a task, exercise search and filters, inspect dashboard figures, and run each AI tool with and without a Gemini key.
 
-## AI tools used
-
-Document any AI tools used during implementation here: **[Candidate to complete]**.
-
-## Independent implementation confirmation
-
-Candidate confirmation: **[Candidate to review and complete before submission]**.
-
-## SyncSaS Technologies
-
-Official GitHub organization: **[GitHub organization URL unavailable; candidate to confirm and insert]**
