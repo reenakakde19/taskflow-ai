@@ -1,0 +1,12 @@
+import { Router } from 'express';
+import { body } from 'express-validator';
+import { protect } from '../middleware/auth.js';
+import { list, get, create, update, remove, stats } from '../controllers/taskController.js';
+const router = Router();
+router.use(protect);
+const wrap = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
+const rules = [body('title').optional().trim().notEmpty().withMessage('Title is required').isLength({ max: 160 }), body('priority').optional().isIn(['Low','Medium','High']), body('status').optional().isIn(['Todo','In Progress','Completed']), body('dueDate').optional({ values: 'falsy' }).isISO8601().withMessage('Enter a valid due date'), body('description').optional().isLength({ max: 4000 }), body('category').optional().isLength({ max: 60 })];
+router.get('/stats', wrap(stats));
+router.route('/').get(wrap(list)).post(rules, wrap(create));
+router.route('/:id').get(wrap(get)).put(rules, wrap(update)).delete(wrap(remove));
+export default router;

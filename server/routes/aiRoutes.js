@@ -1,0 +1,13 @@
+import { Router } from 'express';
+import { body } from 'express-validator';
+import { validationResult } from 'express-validator';
+import { protect } from '../middleware/auth.js';
+import { description, breakdown, suggestions } from '../controllers/aiController.js';
+const router = Router();
+router.use(protect);
+const titleRule = [body('title').trim().notEmpty().withMessage('A task title is required').isLength({ max: 160 }).withMessage('Task title is too long')];
+const checked = handler => async (req, res, next) => { const r = validationResult(req); if (!r.isEmpty()) return res.status(400).json({ message: r.array()[0].msg }); try { await handler(req, res); } catch (e) { next(e); } };
+router.post('/generate-description', titleRule, checked(description));
+router.post('/breakdown', titleRule, checked(breakdown));
+router.post('/suggestions', checked(suggestions));
+export default router;
